@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>TERREX ANYLANDER — EXPLORE MORE | WebAR</title>
+
+  <script type="module"
+    src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.1.0/model-viewer.min.js">
+  </script>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+  <!-- Tipografías -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --black: #090b0a;
+      --white: #ffffff;
+      --green: #1f5b3a;
+      --green-dark: #123524;
+      --gray: #f2f4f2;
+      --gray-dark: #5e625f;
+      --line: #dce1dd;
+      --promo: #b8e51c;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Inter", Arial, sans-serif;
+      background: var(--white);
+      color: var(--black);
+      line-height: 1.55;
+    }
+
+    /* HEADER */
+
+    header {
+      background:
+        linear-gradient(
+          135deg,
+          rgba(9,11,10,.96),
+          rgba(18,53,36,.92)
+        );
+
+      color: var(--white);
+      padding: 26px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+
+      background:
+        repeating-linear-gradient(
+          -45deg,
+          transparent 0,
+          transparent 18px,
+          rgba(255,255,255,.035) 18px,
+          rgba(255,255,255,.035) 20px
+        );
+
+      pointer-events: none;
+    }
+
+    .eyebrow {
+      font-family: "Barlow Condensed", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 4px;
+      font-size: .9rem;
+      color: var(--promo);
+      font-weight: 700;
+
+      position: relative;
+      z-index: 1;
+    }
+
+    header h1 {
+      font-family: "Montserrat", sans-serif;
+      font-size: clamp(2rem, 6vw, 4rem);
+      line-height: .95;
+      letter-spacing: 2px;
+      margin-top: 8px;
+
+      position: relative;
+      z-index: 1;
+    }
+
+    header p {
+      margin-top: 10px;
+
+      font-family: "Barlow Condensed", sans-serif;
+      font-size: 1.25rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+
+      position: relative;
+      z-index: 1;
+    }
+
+    /* CONTENIDO */
+
+    main {
+      width: min(1160px, 92%);
+      margin: 42px auto;
+    }
+
+    .producto {
+      display: grid;
+      grid-template-columns: 1.12fr .88fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    /* VISOR 3D */
+
+    .visor {
+      min-height: 560px;
+
+      background:
+        radial-gradient(
+          circle at 50% 42%,
+          #ffffff 0%,
+          #eef2ef 45%,
+          #dce4df 100%
+        );
+
+      border: 1px solid var(--line);
+      border-radius: 28px;
+
+      overflow: hidden;
+      position: relative;
+
+      box-shadow:
+        0 22px 55px rgba(0,0,0,.10);
+    }
+
+    model-viewer {
+      width: 100%;
+      height: 560px;
+
+      background: transparent;
+
+      --poster-color: transparent;
+    }
+
+    .ar-button {
+      position: absolute;
+
+      left: 50%;
+      bottom: 22px;
+
+      transform: translateX(-50%);
+
+      border: 0;
+      border-radius: 999px;
+
+      padding: 15px 25px;
+
+      background: var(--black);
+      color: var(--white);
+
+      font-family: "Inter", sans-serif;
+      font-size: .95rem;
+      font-weight: 800;
+
+      cursor: pointer;
+
+      box-shadow:
+        0 8px 22px rgba(0,0,0,.22);
+
+      white-space: nowrap;
+    }
+
+    .ar-button:hover {
+      background: var(--green-dark);
+    }
+
+    /* INFORMACIÓN */
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+
+      gap: 8px;
+
+      background: var(--promo);
+      color: var(--black);
+
+      border-radius: 999px;
+
+      padding: 8px 13px;
+
+      font-family: "Barlow Condensed", sans-serif;
+
+      font-size: 1rem;
+      font-weight: 800;
+
+      letter-spacing: 1.5px;
+
+      text-transform: uppercase;
+
+      margin-bottom: 16px;
+    }
+
+    .informacion h2 {
+      font-family: "Montserrat", sans-serif;
+
+      font-size: clamp(2rem, 5vw, 3.3rem);
+
+      line-height: 1.02;
+
+      letter-spacing: -1.5px;
+
+      margin-bottom: 14px;
+    }
+
+    .subtitulo {
+      font-family: "Barlow Condensed", sans-serif;
+
+      color: var(--green);
+
+      font-size: 1.45rem;
+
+      text-transform: uppercase;
+
+      letter-spacing: 2px;
+
+      font-weight: 700;
+
+      margin-bottom: 15px;
+    }
+
+    .descripcion {
+      font-size: 1.04rem;
+
+      color: #343936;
+
+      margin-bottom: 20px;
+    }
+
+    /* BENEFICIOS */
+
+    .beneficios {
+      list-style: none;
+
+      display: grid;
+
+      gap: 9px;
+
+      margin: 20px 0 26px;
+    }
+
+    .beneficios li {
+      padding-left: 28px;
+
+      position: relative;
+
+      font-weight: 600;
+    }
+
+    .beneficios li::before {
+      content: "✓";
+
+      position: absolute;
+
+      left: 0;
+      top: 0;
+
+      color: var(--green);
+
+      font-weight: 900;
+    }
+
+    /* PRECIO */
+
+    .precio-box {
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+
+      padding: 18px 0;
+
+      margin-bottom: 22px;
+    }
+
+    .precio-anterior {
+      color: var(--gray-dark);
+
+      font-size: 1rem;
+
+      text-decoration: line-through;
+    }
+
+    .precio-actual {
+      font-family: "Montserrat", sans-serif;
+
+      font-size: clamp(2.1rem, 6vw, 3rem);
+
+      line-height: 1;
+
+      margin: 4px 0 5px;
+    }
+
+    .ahorro {
+      font-family: "Barlow Condensed", sans-serif;
+
+      color: var(--green);
+
+      font-size: 1.15rem;
+
+      font-weight: 700;
+
+      letter-spacing: .7px;
+    }
+
+    /* CTA */
+
+    .cta {
+      display: inline-flex;
+
+      justify-content: center;
+      align-items: center;
+
+      width: 100%;
+
+      background: var(--black);
+      color: var(--white);
+
+      padding: 17px 28px;
+
+      border-radius: 999px;
+
+      text-decoration: none;
+
+      font-family: "Montserrat", sans-serif;
+
+      font-size: 1rem;
+
+      letter-spacing: .8px;
+
+      transition:
+        transform .2s ease,
+        background .2s ease,
+        box-shadow .2s ease;
+
+      box-shadow:
+        0 12px 28px rgba(0,0,0,.16);
+    }
+
+    .cta:hover {
+      background: var(--green-dark);
+
+      transform: translateY(-2px);
+
+      box-shadow:
+        0 15px 32px rgba(0,0,0,.20);
+    }
+
+    .nota {
+      margin-top: 10px;
+
+      font-size: .78rem;
+
+      color: var(--gray-dark);
+
+      text-align: center;
+    }
+
+    /* QR */
+
+    .qr-section {
+      margin-top: 55px;
+
+      padding: 38px 25px;
+
+      background: var(--gray);
+
+      border-radius: 28px;
+
+      text-align: center;
+
+      border: 1px solid var(--line);
+    }
+
+    .qr-section h2 {
+      font-family: "Montserrat", sans-serif;
+
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+
+      margin-bottom: 8px;
+    }
+
+    .qr-section p {
+      max-width: 650px;
+
+      margin: 0 auto;
+
+      color: var(--gray-dark);
+    }
+
+    #qrCode {
+      display: flex;
+
+      justify-content: center;
+
+      margin: 22px auto 8px;
+    }
+
+    #qrCode img,
+    #qrCode canvas {
+      border: 10px solid var(--white);
+
+      border-radius: 12px;
+
+      box-shadow:
+        0 8px 22px rgba(0,0,0,.10);
+    }
+
+    /* FOOTER */
+
+    footer {
+      margin-top: 50px;
+
+      padding: 30px 20px;
+
+      background: var(--black);
+
+      color: var(--white);
+
+      text-align: center;
+    }
+
+    footer strong {
+      font-family: "Montserrat", sans-serif;
+    }
+
+    footer span {
+      color: #aeb6b0;
+
+      font-size: .85rem;
+    }
+
+    /* RESPONSIVE */
+
+    @media (max-width: 800px) {
+
+      main {
+        margin: 25px auto;
+      }
+
+      .producto {
+        grid-template-columns: 1fr;
+
+        gap: 28px;
+      }
+
+      .visor,
+      model-viewer {
+        min-height: 430px;
+
+        height: 430px;
+      }
+
+      .informacion h2 {
+        font-size: 2.35rem;
+      }
+
+      .cta {
+        font-size: .95rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+
+    <div class="eyebrow">
+      Outdoor / Hiking
+    </div>
+
+    <h1>
+      TERREX ANYLANDER
+    </h1>
+
+    <p>
+      Explore More
+    </p>
+
+  </header>
+
+
+  <main>
+
+    <section class="producto">
+
+      <!-- MODELO 3D / AR -->
+
+      <div class="visor">
+
+        <model-viewer
+          src="Modelo.glb"
+          alt="Zapatillas adidas Terrex Anylander para hombre"
+
+          ar
+          ar-modes="webxr scene-viewer quick-look"
+
+          ar-placement="floor"
+          ar-scale="auto"
+
+          camera-controls
+          auto-rotate
+          rotation-per-second="25deg"
+
+          shadow-intensity="1.2"
+          exposure="1"
+
+          touch-action="pan-y">
+
+          <button
+            class="ar-button"
+            slot="ar-button"
+            type="button">
+
+            Ver en mi espacio
+
+          </button>
+
+        </model-viewer>
+
+      </div>
+
+
+      <!-- INFORMACIÓN DEL PRODUCTO -->
+
+      <div class="informacion">
+
+        <div class="badge">
+          10% OFF · Oferta
+        </div>
+
+
+        <h2>
+          adidas Terrex Anylander
+        </h2>
+
+
+        <div class="subtitulo">
+          Zapatillas de senderismo para hombre
+        </div>
+
+
+        <p class="descripcion">
+
+          Zapatillas ligeras y transpirables pensadas para disfrutar del
+          senderismo, el deporte y tus aventuras al aire libre.
+
+        </p>
+
+
+        <ul class="beneficios">
+
+          <li>
+            Diseño ligero y transpirable.
+          </li>
+
+          <li>
+            Cierre clásico con cordones.
+          </li>
+
+          <li>
+            Ideales para senderismo y actividades deportivas.
+          </li>
+
+          <li>
+            Arco medio para un ajuste cómodo.
+          </li>
+
+          <li>
+            No resistentes al agua.
+          </li>
+
+        </ul>
+
+
+        <!-- PRECIO -->
+
+        <div class="precio-box">
+
+          <p class="precio-anterior">
+            Antes: USD 111.88
+          </p>
+
+          <p class="precio-actual">
+            USD 100.69
+          </p>
+
+          <p class="ahorro">
+            Ahorras USD 11.19 con el 10% de descuento
+          </p>
+
+        </div>
+
+
+        <!-- CTA AMAZON -->
+
+        <a
+          class="cta"
+
+          href="https://www.amazon.com/-/es/Adidas-Terrex-Anylander-Zapatos-senderismo/dp/B0F2GQSBPG/ref=sr_1_11?adgrpid=158426868433&dib=eyJ2IjoiMSJ9.amtJDcbYKmZcXgazLclX25KhrVzbVgmNrmeQXe3bVg6bdTXJ6KslaKf0Vxtkxb1LI3orSYgVifkf1ZLqFSvLs4FEeSlRYnGSLR7v-dSj3V3LZNSoIjF68N-beLRAXKtsDR60uPCejtBDU8T1tu-5If4Xbbe1JiCPgQ8yquhGbVKJJEdFMdLHLmnPG23IyzFXZR8uEjjN4eWlsEp4iLQJL_C80j30LID_7KEaBCkx4gLcEXBJvtn5msQKNZG9CXTvfTYVviSwhGHvj8YRtE3LLAXf7OMZOFbHzlLd5Rr41iE.ZEKq3YQSoBdyH11sTlCZCnsE8SqE8F81dppUDg6mT8A&dib_tag=se&hvadid=685301568467&hvdev=c&hvlocphy=9197744&hvnetw=g&hvqmt=e&hvrand=9410898387642561237&hvtargid=kwd-381463763921&hydadcr=963_1015168021&keywords=adidas%2Bterrex%2Bamazon&mcid=e42598a7888f31d883bbd4b0e0371bb6&qid=1787150830&sr=8-11&th=1&psc=1"
+
+          target="_blank"
+
+          rel="noopener noreferrer">
+
+          COMPRAR AHORA
+
+        </a>
+
+
+        <p class="nota">
+
+          El precio y la disponibilidad pueden variar en Amazon.
+          Verifica la promoción antes de completar tu compra.
+
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- QR -->
+
+    <section class="qr-section">
+
+      <h2>
+        Explora desde tu celular
+      </h2>
+
+      <p>
+
+        Escanea el código QR para abrir esta experiencia y colocar las
+        Terrex Anylander en tu espacio mediante realidad aumentada.
+
+      </p>
+
+
+      <div id="qrCode"></div>
+
+    </section>
+
+  </main>
+
+
+  <footer>
+
+    <p>
+      <strong>
+        TERREX ANYLANDER — EXPLORE MORE
+      </strong>
+    </p>
+
+    <span>
+      Experiencia comercial WebAR
+    </span>
+
+  </footer>
+
+
+  <script>
+
+    new QRCode(
+      document.querySelector("#qrCode"),
+      {
+        text: window.location.href,
+
+        width: 180,
+        height: 180,
+
+        correctLevel:
+          QRCode.CorrectLevel.H
+      }
+    );
+
+  </script>
+
+</body>
+</html>
